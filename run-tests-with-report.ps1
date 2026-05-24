@@ -10,9 +10,7 @@ param(
     [string]$Feature = ''
 )
 
-Write-Host "╔════════════════════════════════════════╗" -ForegroundColor Cyan
-Write-Host "║   Test with Word Report Generator     ║" -ForegroundColor Cyan
-Write-Host "╚════════════════════════════════════════╝" -ForegroundColor Cyan
+Write-Host "Test with Word Report Generator" -ForegroundColor Cyan
 Write-Host ""
 
 # Set environment variables
@@ -37,33 +35,35 @@ switch ($Mode) {
 Write-Host ""
 
 # Run tests
-Write-Host "📋 Running tests..." -ForegroundColor Cyan
+Write-Host "Running tests..." -ForegroundColor Cyan
 if ($Feature) {
-    Write-Host "   Feature: $Feature" -ForegroundColor Gray
+    Write-Host "Feature: $Feature" -ForegroundColor Gray
     npm test -- $Feature
-} else {
-    Write-Host "   Running all tests..." -ForegroundColor Gray
+}
+else {
+    Write-Host "Running all tests..." -ForegroundColor Gray
     npm test
 }
 
 Write-Host ""
 
 # Generate Word report
-Write-Host "📄 Generating Word report..." -ForegroundColor Cyan
+Write-Host "Generating Word report..." -ForegroundColor Cyan
 node scripts/generateWordReport.js
 
 Write-Host ""
-Write-Host "✓ Done!" -ForegroundColor Green
+Write-Host "Done!" -ForegroundColor Green
 Write-Host ""
 
 # Check if report exists and offer to open it
 $reportPath = "test-results/Test_Report.docx"
 if (Test-Path $reportPath) {
-    Write-Host "📂 Report location: $reportPath" -ForegroundColor Green
+    Write-Host "Report location: $reportPath" -ForegroundColor Green
     $openReport = Read-Host "Open report now? (y/n)"
     if ($openReport -eq 'y' -or $openReport -eq 'yes') {
         Start-Process $reportPath
     }
-} else {
-    Write-Host "⚠️  Report not found at $reportPath" -ForegroundColor Red
+}
+else {
+    Write-Host "Report not found at $reportPath" -ForegroundColor Red
 }

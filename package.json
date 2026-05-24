@@ -19,7 +19,10 @@
     "test:parallel:headed": "set HEADED=true && cucumber-js --tags @run_Parallel",
     "test:parallel:report": "npm run test:parallel && node scripts/generateWordReport.js",
     "test:parallel:report:headed": "set HEADED=true && npm run test:parallel && node scripts/generateWordReport.js",
+    "test:parallel:scenarios": "npm run test:parallel && node scripts/generatePerScenarioReports.js",
+    "test:parallel:scenarios:headed": "set HEADED=true && npm run test:parallel && node scripts/generatePerScenarioReports.js",
     "report:word": "node scripts/generateWordReport.js",
+    "report:scenarios": "node scripts/generatePerScenarioReports.js",
     "report:regenerate": "node generate-report.js"
   },
   "keywords": [

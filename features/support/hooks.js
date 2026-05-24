@@ -29,13 +29,16 @@ Before(async function () {
 
 // Take screenshot after each step for documentation purposes
 AfterStep(async function (step) {
-  if (this.page && step.result.status === 'PASSED') {
-    try {
-      const timestamp = Date.now();
-      const screenshotPath = `test-results/screenshot-${timestamp}.png`;
-      await this.page.screenshot({ path: screenshotPath });
-    } catch (error) {
-      console.log('Screenshot capture failed (non-critical):', error.message);
+  if (this.page && step.result) {
+    const isPassed = step.result.status === 'PASSED' || step.result.status === 'passed';
+    if (isPassed) {
+      try {
+        const timestamp = Date.now();
+        const screenshotPath = `test-results/screenshot-${timestamp}.png`;
+        await this.page.screenshot({ path: screenshotPath });
+      } catch (error) {
+        // Non-critical error
+      }
     }
   }
 });

@@ -1,7 +1,7 @@
 // scripts/generateWordReport.js
 const fs = require('fs');
 const path = require('path');
-const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, AlignmentType, UnderlineType, HeadingLevel, Image, convertInchesToTwip, WidthType, BorderStyle } = require('docx');
+const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, AlignmentType, UnderlineType, HeadingLevel, ImageRun, convertInchesToTwip, WidthType, BorderStyle } = require('docx');
 
 // Color mapping for different action types
 const actionColors = {
@@ -29,36 +29,50 @@ function getAvailableScreenshots() {
   }
   
   const files = fs.readdirSync(testResultsDir);
-  return files
+  const screenshots = files
     .filter(file => file.startsWith('screenshot-') && file.endsWith('.png'))
-    .map(file => path.join(testResultsDir, file))
-    .sort();
+    .sort((a, b) => {
+      const numA = parseInt(a.match(/\d+/)[0]);
+      const numB = parseInt(b.match(/\d+/)[0]);
+      return numA - numB;
+    });
+  
+  return screenshots.map(file => path.join(testResultsDir, file));
 }
 
-// Create image paragraph
-function createImageParagraph(imagePath) {
+// Convert image to paragraph - Simple reliable approach
+function createImageParagraph(imagePath, maxWidth = 550, maxHeight = 350) {
   try {
-    const imageBuffer = fs.readFileSync(imagePath);
-    const base64Image = imageBuffer.toString('base64');
+    if (!fs.existsSync(imagePath)) {
+      return new Paragraph({
+        text: `[Image: ${path.basename(imagePath)}]`,
+        italics: true,
+        color: 'C0C0C0'
+      });
+    }
+
+    const imageData = fs.readFileSync(imagePath);
+    const base64String = imageData.toString('base64');
     
+    // Use simple approach: ImageRun with base64
     return new Paragraph({
       children: [
-        new Image({
-          data: base64Image,
+        new ImageRun({
+          data: base64String,
           transformation: {
-            width: 600,
-            height: 450
+            width: maxWidth,
+            height: maxHeight
           }
         })
       ],
       spacing: { after: 200 }
     });
   } catch (error) {
-    console.error(`Error embedding image ${imagePath}:`, error);
+    // Fallback: Just show filename as text reference
     return new Paragraph({
-      text: `[Screenshot not found: ${path.basename(imagePath)}]`,
+      text: `[Image: ${path.basename(imagePath)}]`,
       italics: true,
-      color: 'FF0000'
+      color: 'C0C0C0'
     });
   }
 }
