@@ -1,0 +1,45 @@
+{
+  "name": "playwright-bdd-framework",
+  "version": "1.0.0",
+  "description": "Complete BDD Cucumber Framework with Playwright (UI) and API Testing",
+  "main": "index.js",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:headed": "set HEADED=true && cucumber-js",
+    "test:debug": "set PWDEBUG=1 && cucumber-js",
+    "test:report": "node scripts/generateReport.js",
+    "test:chromium": "set BROWSER=chromium && cucumber-js",
+    "test:firefox": "set BROWSER=firefox && cucumber-js",
+    "test:webkit": "set BROWSER=webkit && cucumber-js",
+    "test:ui": "cucumber-js features/**/*.feature --tags '@ui'",
+    "test:api": "cucumber-js features/api-testing.feature",
+    "test:word": "npm run test && node scripts/generateWordReport.js",
+    "test:word:headed": "set HEADED=true && npm run test && node scripts/generateWordReport.js",
+    "test:parallel": "cucumber-js --tags @run_Parallel",
+    "test:parallel:headed": "set HEADED=true && cucumber-js --tags @run_Parallel",
+    "test:parallel:report": "npm run test:parallel && node scripts/generateWordReport.js",
+    "test:parallel:report:headed": "set HEADED=true && npm run test:parallel && node scripts/generateWordReport.js",
+    "report:word": "node scripts/generateWordReport.js",
+    "report:regenerate": "node generate-report.js"
+  },
+  "keywords": [
+    "playwright",
+    "cucumber",
+    "bdd",
+    "page-object-model",
+    "api-testing",
+    "automation",
+    "testing"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@cucumber/cucumber": "^9.5.1",
+    "@cucumber/pretty-formatter": "^3.3.1",
+    "@playwright/test": "^1.40.1",
+    "axios": "^1.6.0",
+    "docx": "^9.6.1",
+    "dotenv": "^16.3.1",
+    "playwright": "^1.40.1"
+  }
+}
