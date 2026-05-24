@@ -269,7 +269,7 @@ npm run test:webkit
 # Specific feature
 npx cucumber-js features/complete-ecommerce-journey.feature
 ```
-
+$env:HEADED="true"; npx cucumber-js features/complete-ecommerce-journey.feature --tags "@run_Parallel"
 ---
 
 ## 🎓 Key Concepts
